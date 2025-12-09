@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Lampu Pink</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Pink lembut untuk background */
+            font-family: Arial, sans-serif;
+        }
+        .lampu {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #f8bbd9; /* Pink muda saat mati */
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .lampu.nyala {
+            background-color: #e91e63; /* Pink terang saat menyala */
+            box-shadow: 0 0 20px #e91e63;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #ec407a; /* Pink untuk tombol */
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #d81b60; /* Pink gelap saat hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Toggle Lampu Pink</h1>
+    <div class="lampu" id="lampu"></div>
+    <button id="tombolToggle">Hidupkan Lampu</button>
+
+    <script>
+        const lampu = document.getElementById('lampu');
+        const tombol = document.getElementById('tombolToggle');
+        let isOn = false;
+
+        tombol.addEventListener('click', () => {
+            isOn = !isOn;
+            if (isOn) {
+                lampu.classList.add('nyala');
+                tombol.textContent = 'Matikan Lampu';
+            } else {
+                lampu.classList.remove('nyala');
+                tombol.textContent = 'Hidupkan Lampu';
+            }
+        });
+    </script>
+</body>
+</html>
